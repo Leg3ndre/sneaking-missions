@@ -41,6 +41,8 @@ const GameCanvas = ({ width, height }: Props) => {
 
     ctx.clearRect(0, 0, 640, 480);
     fieldRef.current.draw(ctx);
+
+    fieldRef.current.tick();
   };
 
   useAnimateEffect(animateCallback);
