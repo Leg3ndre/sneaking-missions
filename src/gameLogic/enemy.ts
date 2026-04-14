@@ -1,16 +1,35 @@
+import * as CONST from "@/constants/game";
 import type Field from "@/gameLogic/field";
 import getRectPositions from "@/utils/getRectPositions";
+
+const MOVE_INTERVAL = CONST.FPS / 4.0;
 
 class Enemy {
   private x;
   private y;
+  private freeze;
 
   constructor() {
     this.x = 8;
     this.y = 6;
+    this.freeze = MOVE_INTERVAL;
   }
 
-  tick(_field: Field): void {}
+  tick(field: Field): void {
+    this.freeze -= 1;
+    if (this.freeze > 0) return;
+
+    this.freeze = MOVE_INTERVAL;
+
+    field.consumePheromone(this.x, this.y);
+
+    const pheromones = field.getPheromones(this.x, this.y);
+    const maxDirectory = Object.values(pheromones).reduce((max, curr) =>
+      curr.pheromone > max.pheromone ? curr : max,
+    );
+    this.x += maxDirectory.dir.x;
+    this.y += maxDirectory.dir.y;
+  }
 
   draw(ctx: CanvasRenderingContext2D): void {
     const canvasWidth = ctx.canvas.clientWidth;

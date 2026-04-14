@@ -1,3 +1,4 @@
+import * as CONST from "@/constants/game";
 import Cell from "@/gameLogic/cell";
 
 class Field {
@@ -38,6 +39,26 @@ class Field {
         cell.draw(ctx);
       });
     });
+  }
+
+  getPheromones(x: number, y: number) {
+    return [
+      { dir: { x: -1, y: 0 }, pheromone: this.getPheromone(x - 1, y) },
+      { dir: { x: +1, y: 0 }, pheromone: this.getPheromone(x + 1, y) },
+      { dir: { x: 0, y: -1 }, pheromone: this.getPheromone(x, y - 1) },
+      { dir: { x: 0, y: +1 }, pheromone: this.getPheromone(x, y + 1) },
+    ];
+  }
+
+  private getPheromone(x: number, y: number): number {
+    if (x < 0 || x > CONST.MAP_COL_NUM) return -100.0;
+    if (y < 0 || y > CONST.MAP_ROW_NUM) return -100.0;
+
+    return this.cellMat[y][x].pheromone;
+  }
+
+  consumePheromone(x: number, y: number): void {
+    this.cellMat[y][x].consume();
   }
 }
 

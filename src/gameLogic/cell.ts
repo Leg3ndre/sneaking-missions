@@ -1,6 +1,8 @@
 import * as CONST from "@/constants/game";
 import getRectPositions from "@/utils/getRectPositions";
 
+const PHEROMONE_INCREMENT = 0.02 / CONST.FPS;
+
 class Cell {
   private type = 0;
   private x;
@@ -15,7 +17,7 @@ class Cell {
   }
 
   tick(): void {
-    this.pheromone += 0.2 / CONST.FPS;
+    this.pheromone += PHEROMONE_INCREMENT;
     this.pheromone = Math.min(1.0, this.pheromone);
   }
 
@@ -40,6 +42,10 @@ class Cell {
       255,
       ${255 - 255 * this.pheromone}
     )`;
+  }
+
+  consume(): void {
+    this.pheromone = 0.0;
   }
 }
 
