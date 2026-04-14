@@ -1,4 +1,5 @@
 import * as CONST from "@/constants/game";
+import getRectPositions from "@/utils/getRectPositions";
 
 class Cell {
   private type = 0;
@@ -21,17 +22,15 @@ class Cell {
   draw(ctx: CanvasRenderingContext2D): void {
     const canvasWidth = ctx.canvas.clientWidth;
     const canvasHeight = ctx.canvas.clientHeight;
-    const size = canvasWidth / CONST.MAP_COL_NUM;
-    const padding =
-      Math.max(0.0, canvasHeight - size * CONST.MAP_ROW_NUM) / 2.0;
+    const { ltx, lty, size } = getRectPositions(
+      this.x,
+      this.y,
+      canvasWidth,
+      canvasHeight,
+    );
 
     ctx.fillStyle = this.color();
-    ctx.fillRect(
-      this.x * size,
-      this.y * size + padding,
-      (this.x + 1) * size + 1,
-      (this.y + 1) * size + 1 + padding,
-    );
+    ctx.fillRect(ltx, lty, size, size);
   }
 
   private color() {
