@@ -29,23 +29,32 @@ class Field {
   }
 
   getPheromones(x: number, y: number) {
-    return [
-      { dir: { x: -1, y: 0 }, pheromone: this.getPheromone(x - 1, y) },
-      { dir: { x: +1, y: 0 }, pheromone: this.getPheromone(x + 1, y) },
-      { dir: { x: 0, y: -1 }, pheromone: this.getPheromone(x, y - 1) },
-      { dir: { x: 0, y: +1 }, pheromone: this.getPheromone(x, y + 1) },
-    ];
+    return this.neighbourhoods().map((dir) => {
+      return {
+        direction: dir,
+        pheromone: this.getPheromone(x + dir.x, y + dir.y),
+      };
+    });
   }
 
   private getPheromone(x: number, y: number): number {
-    if (x < 0 || x > CONST.MAP_COL_NUM) return -100.0;
-    if (y < 0 || y > CONST.MAP_ROW_NUM) return -100.0;
+    if (x < 0 || x > CONST.MAP_COL_NUM - 1) return -100.0;
+    if (y < 0 || y > CONST.MAP_ROW_NUM - 1) return -100.0;
 
     return this.cellMat[y][x].pheromone;
   }
 
   consumePheromone(x: number, y: number): void {
     this.cellMat[y][x].consume();
+  }
+
+  private neighbourhoods(): { x: number; y: number }[] {
+    return [
+      { x: -1, y: 0 },
+      { x: +1, y: 0 },
+      { x: 0, y: -1 },
+      { x: 0, y: +1 },
+    ];
   }
 }
 

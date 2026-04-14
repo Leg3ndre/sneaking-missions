@@ -13,11 +13,11 @@ class Cell {
     this.type = type;
     this.x = j;
     this.y = i;
-    if (this.type === 1) this.pheromone = Math.random();
+    if (this.type !== 0) this.pheromone = Math.random();
   }
 
   tick(): void {
-    this.pheromone += PHEROMONE_INCREMENT;
+    if (this.type !== 0) this.pheromone += PHEROMONE_INCREMENT;
     this.pheromone = Math.min(1.0, this.pheromone);
   }
 
@@ -45,7 +45,7 @@ class Cell {
   }
 
   consume(): void {
-    this.pheromone = 0.0;
+    if (this.type !== 0) this.pheromone = 0.0;
   }
 }
 

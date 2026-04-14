@@ -24,11 +24,11 @@ class Enemy {
     field.consumePheromone(this.x, this.y);
 
     const pheromones = field.getPheromones(this.x, this.y);
-    const maxDirectory = Object.values(pheromones).reduce((max, curr) =>
+    const maxPheromone = Object.values(pheromones).reduce((max, curr) =>
       curr.pheromone > max.pheromone ? curr : max,
     );
-    this.x += maxDirectory.dir.x;
-    this.y += maxDirectory.dir.y;
+    this.x += maxPheromone.direction.x;
+    this.y += maxPheromone.direction.y;
   }
 
   draw(ctx: CanvasRenderingContext2D): void {
