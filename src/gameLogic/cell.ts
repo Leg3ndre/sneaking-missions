@@ -13,7 +13,7 @@ class Cell {
     this.type = type;
     this.x = j;
     this.y = i;
-    if (this.type === 1) this.pheromone = 0.0;
+    if (this.type === 1) this.pheromone = Math.random();
   }
 
   tick(): void {
