@@ -1,4 +1,4 @@
-class FieldMap {
+class MapInfo {
   build(): number[][] {
     return [
       [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -17,4 +17,4 @@ class FieldMap {
   }
 }
 
-export default FieldMap;
+export default MapInfo;

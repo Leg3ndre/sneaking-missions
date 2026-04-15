@@ -1,13 +1,13 @@
 import * as CONST from "@/constants/game";
 import Cell from "@/gameLogic/cell";
-import FieldMap from "@/gameLogic/fieldMap";
+import type MapInfo from "@/gameLogic/mapInfo";
 
 class Field {
-  private map = new FieldMap().build();
   private cellMat;
 
-  constructor() {
-    this.cellMat = this.map.map((row, i) =>
+  constructor(mapInfo: MapInfo) {
+    const map = mapInfo.build();
+    this.cellMat = map.map((row, i) =>
       row.map((elem, j) => new Cell(elem, i, j)),
     );
   }
