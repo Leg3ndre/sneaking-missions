@@ -37,11 +37,16 @@ class Cell {
 
   private color() {
     if (this.type === 0) return "black";
-    return `rgb(
-      ${255 - 255 * this.pheromone},
-      255,
-      ${255 - 255 * this.pheromone}
-    )`;
+
+    if (process.env.NEXT_PUBLIC_DEBUG === "1") {
+      return `rgb(
+        ${255 - 255 * this.pheromone},
+        255,
+        ${255 - 255 * this.pheromone}
+      )`;
+    }
+
+    return "white";
   }
 
   consume(): void {
