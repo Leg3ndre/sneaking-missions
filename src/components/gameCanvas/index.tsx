@@ -1,8 +1,7 @@
 import { useEffect, useRef } from "react";
 import Enemy from "@/gameLogic/enemy";
 import Field from "@/gameLogic/field";
-import MapInfo from "@/gameLogic/mapInfo";
-// import * as CONST from '@/constants/game';
+import { Map1 } from "@/gameLogic/mapInfo";
 import useAnimateEffect from "@/hooks/animate";
 import useKeyboardEffect from "@/hooks/keyboard";
 import useMouseEffect from "@/hooks/mouse";
@@ -15,9 +14,9 @@ type Props = {
 
 const GameCanvas = ({ width, height }: Props) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const mapInfo = new MapInfo();
+  const mapInfo = new Map1();
   const fieldRef = useRef(new Field(mapInfo));
-  const enemyRef = useRef(new Enemy());
+  const enemyRef = useRef(new Enemy(mapInfo));
   console.log("GameCanvas rendered");
 
   const _keysPressed = useKeyboardEffect();

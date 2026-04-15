@@ -1,15 +1,15 @@
-import * as CONST from "@/constants/game";
 import Cell from "@/gameLogic/cell";
 import type MapInfo from "@/gameLogic/mapInfo";
 
 class Field {
+  private mapInfo;
   private cellMat;
 
   constructor(mapInfo: MapInfo) {
-    const map = mapInfo.build();
-    this.cellMat = map.map((row, i) =>
-      row.map((elem, j) => new Cell(elem, i, j)),
-    );
+    this.mapInfo = mapInfo;
+    this.cellMat = this.mapInfo
+      .build()
+      .map((row, i) => row.map((val, j) => new Cell(val, i, j, this.mapInfo)));
   }
 
   tick(): void {
@@ -38,8 +38,8 @@ class Field {
   }
 
   private getPheromone(x: number, y: number): number {
-    if (x < 0 || x > CONST.MAP_COL_NUM - 1) return -100.0;
-    if (y < 0 || y > CONST.MAP_ROW_NUM - 1) return -100.0;
+    if (x < 0 || x > this.mapInfo.colNum - 1) return -100.0;
+    if (y < 0 || y > this.mapInfo.rowNum - 1) return -100.0;
 
     return this.cellMat[y][x].pheromone;
   }

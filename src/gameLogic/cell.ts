@@ -1,5 +1,5 @@
 import * as CONST from "@/constants/game";
-import getRectPositions from "@/utils/getRectPositions";
+import type MapInfo from "@/gameLogic/mapInfo";
 
 const PHEROMONE_INCREMENT = 0.02 / CONST.FPS;
 
@@ -7,12 +7,14 @@ class Cell {
   private type = 0;
   private x;
   private y;
+  private mapInfo;
   pheromone = -100.0;
 
-  constructor(type: number, i: number, j: number) {
+  constructor(type: number, i: number, j: number, mapInfo: MapInfo) {
     this.type = type;
     this.x = j;
     this.y = i;
+    this.mapInfo = mapInfo;
     if (this.type !== 0) this.pheromone = Math.random();
   }
 
@@ -24,7 +26,7 @@ class Cell {
   draw(ctx: CanvasRenderingContext2D): void {
     const canvasWidth = ctx.canvas.clientWidth;
     const canvasHeight = ctx.canvas.clientHeight;
-    const { ltx, lty, size } = getRectPositions(
+    const { ltx, lty, size } = this.mapInfo.getRect(
       this.x,
       this.y,
       canvasWidth,

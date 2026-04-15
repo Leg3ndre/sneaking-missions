@@ -1,6 +1,6 @@
 import * as CONST from "@/constants/game";
 import type Field from "@/gameLogic/field";
-import getRectPositions from "@/utils/getRectPositions";
+import type MapInfo from "@/gameLogic/mapInfo";
 
 const MOVE_INTERVAL = CONST.FPS / 4.0;
 
@@ -8,11 +8,13 @@ class Enemy {
   private x;
   private y;
   private freeze;
+  private mapInfo;
 
-  constructor() {
+  constructor(mapInfo: MapInfo) {
     this.x = 8;
     this.y = 6;
     this.freeze = MOVE_INTERVAL;
+    this.mapInfo = mapInfo;
   }
 
   tick(field: Field): void {
@@ -34,7 +36,7 @@ class Enemy {
   draw(ctx: CanvasRenderingContext2D): void {
     const canvasWidth = ctx.canvas.clientWidth;
     const canvasHeight = ctx.canvas.clientHeight;
-    const { ltx, lty, size } = getRectPositions(
+    const { ltx, lty, size } = this.mapInfo.getRect(
       this.x,
       this.y,
       canvasWidth,
