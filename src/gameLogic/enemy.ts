@@ -10,9 +10,9 @@ class Enemy {
   private freeze;
   private mapInfo;
 
-  constructor(mapInfo: MapInfo) {
-    this.x = 8;
-    this.y = 6;
+  constructor(x: number, y: number, mapInfo: MapInfo) {
+    this.x = x;
+    this.y = y;
     this.freeze = MOVE_INTERVAL;
     this.mapInfo = mapInfo;
   }

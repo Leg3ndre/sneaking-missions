@@ -1,4 +1,4 @@
-import Enemy from "@/gameLogic/enemy";
+import type Enemy from "@/gameLogic/enemy";
 import type MapInfo from "@/gameLogic/mapInfo";
 
 class MapBase implements MapInfo {
@@ -21,7 +21,7 @@ class MapBase implements MapInfo {
   }
 
   generateEnemies(): Enemy[] {
-    return [new Enemy(this)];
+    return [];
   }
 }
 

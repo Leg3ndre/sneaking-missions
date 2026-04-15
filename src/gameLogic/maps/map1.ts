@@ -1,3 +1,4 @@
+import Enemy from "@/gameLogic/enemy";
 import MapBase from "@/gameLogic/maps/base";
 
 class Map1 extends MapBase {
@@ -19,6 +20,10 @@ class Map1 extends MapBase {
       [0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0],
       [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     ];
+  }
+
+  generateEnemies(): Enemy[] {
+    return [new Enemy(8, 6, this)];
   }
 }
 
