@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import Enemy from "@/gameLogic/enemy";
+import EnemyList from "@/gameLogic/enemyList";
 import Field from "@/gameLogic/field";
 import { Map1 } from "@/gameLogic/mapInfo";
 import useAnimateEffect from "@/hooks/animate";
@@ -16,7 +16,7 @@ const GameCanvas = ({ width, height }: Props) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const mapInfo = new Map1();
   const fieldRef = useRef(new Field(mapInfo));
-  const enemyRef = useRef(new Enemy(mapInfo));
+  const enemiesRef = useRef(new EnemyList(mapInfo));
   console.log("GameCanvas rendered");
 
   const _keysPressed = useKeyboardEffect();
@@ -44,10 +44,10 @@ const GameCanvas = ({ width, height }: Props) => {
 
     ctx.clearRect(0, 0, 640, 480);
     fieldRef.current.draw(ctx);
-    enemyRef.current.draw(ctx);
+    enemiesRef.current.draw(ctx);
 
     fieldRef.current.tick();
-    enemyRef.current.tick(fieldRef.current);
+    enemiesRef.current.tick(fieldRef.current);
   };
 
   useAnimateEffect(animateCallback);

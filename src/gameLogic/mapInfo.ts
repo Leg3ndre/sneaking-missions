@@ -1,3 +1,5 @@
+import type Enemy from "@/gameLogic/enemy";
+
 export default interface MapInfo {
   rowNum: number;
   colNum: number;
@@ -12,6 +14,7 @@ export default interface MapInfo {
     lty: number;
     size: number;
   };
+  generateEnemies: () => Enemy[];
 }
 
 import Map1 from "@/gameLogic/maps/map1";

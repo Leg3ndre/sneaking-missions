@@ -1,7 +1,7 @@
 import * as CONST from "@/constants/game";
 import type MapInfo from "@/gameLogic/mapInfo";
 
-const PHEROMONE_INCREMENT = 0.02 / CONST.FPS;
+const PHEROMONE_INCREMENT = 0.04 / CONST.FPS;
 
 class Cell {
   private type = 0;
