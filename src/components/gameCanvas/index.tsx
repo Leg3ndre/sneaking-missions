@@ -5,7 +5,6 @@ import { Map1 } from "@/gameLogic/mapInfo";
 import Player from "@/gameLogic/player";
 import useAnimateEffect from "@/hooks/animate";
 import useKeyboardEffect from "@/hooks/keyboard";
-import useMouseEffect from "@/hooks/mouse";
 import styles from "./index.module.css";
 
 type Props = {
@@ -22,7 +21,6 @@ const GameCanvas = ({ width, height }: Props) => {
   console.log("GameCanvas rendered");
 
   const _keysPressed = useKeyboardEffect();
-  const _mousePressed = useMouseEffect();
 
   useEffect(() => {
     console.log("Renderer created");
