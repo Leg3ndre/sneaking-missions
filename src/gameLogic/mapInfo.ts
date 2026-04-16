@@ -16,6 +16,7 @@ export default interface MapInfo {
   };
   generateEnemies: () => Enemy[];
   getPlayerInitialState: () => { x: number; y: number };
+  validate: (x: number, y: number) => boolean;
 }
 
 import Map1 from "@/gameLogic/maps/map1";

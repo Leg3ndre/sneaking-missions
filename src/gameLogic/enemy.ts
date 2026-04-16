@@ -2,8 +2,6 @@ import * as CONST from "@/constants/game";
 import type Field from "@/gameLogic/field";
 import type MapInfo from "@/gameLogic/mapInfo";
 
-const MOVE_INTERVAL = CONST.FPS / 4.0;
-
 class Enemy {
   private x;
   private y;
@@ -13,7 +11,7 @@ class Enemy {
   constructor(x: number, y: number, mapInfo: MapInfo) {
     this.x = x;
     this.y = y;
-    this.freeze = MOVE_INTERVAL;
+    this.freeze = CONST.ENEMY_MOVE_INTERVAL;
     this.mapInfo = mapInfo;
   }
 
@@ -21,7 +19,7 @@ class Enemy {
     this.freeze -= 1;
     if (this.freeze > 0) return;
 
-    this.freeze = MOVE_INTERVAL;
+    this.freeze = CONST.ENEMY_MOVE_INTERVAL;
 
     field.consumePheromone(this.x, this.y);
 

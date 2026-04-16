@@ -20,7 +20,7 @@ const GameCanvas = ({ width, height }: Props) => {
   const playerRef = useRef(new Player(mapInfo));
   console.log("GameCanvas rendered");
 
-  const _keysPressed = useKeyboardEffect();
+  const keysPressedRef = useKeyboardEffect();
 
   useEffect(() => {
     console.log("Renderer created");
@@ -49,7 +49,7 @@ const GameCanvas = ({ width, height }: Props) => {
 
     fieldRef.current.tick();
     enemiesRef.current.tick(fieldRef.current);
-    playerRef.current.tick();
+    playerRef.current.tick(keysPressedRef.current);
   };
 
   useAnimateEffect(animateCallback);

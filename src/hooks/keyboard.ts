@@ -22,7 +22,7 @@ const useKeyboardEffect = () => {
     };
   }, [handleKeyUp, handleKeyDown]);
 
-  return keysPressed.current;
+  return keysPressed;
 };
 
 export default useKeyboardEffect;

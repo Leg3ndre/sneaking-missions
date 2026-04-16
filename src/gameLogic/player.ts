@@ -1,8 +1,10 @@
-import type MapInfo from "./mapInfo";
+import * as CONST from "@/constants/game";
+import type MapInfo from "@/gameLogic/mapInfo";
 
 class Player {
   private x;
   private y;
+  private freeze;
   private mapInfo;
 
   constructor(mapInfo: MapInfo) {
@@ -10,9 +12,30 @@ class Player {
     const initialPos = this.mapInfo.getPlayerInitialState();
     this.x = initialPos.x;
     this.y = initialPos.y;
+    this.freeze = 0;
   }
 
-  tick(): void {}
+  tick(keysPressed: { [key: string]: boolean }): void {
+    this.freeze -= 1;
+    if (this.freeze > 0) return;
+
+    const [nextX, nextY] = this.getNextPosition(keysPressed);
+    if (this.mapInfo.validate(nextX, nextY)) {
+      if (this.x !== nextX || this.y !== nextY)
+        this.freeze = CONST.PLAYER_MOVE_INTERVAL;
+      this.x = nextX;
+      this.y = nextY;
+    }
+  }
+
+  private getNextPosition(keysPressed: { [key: string]: boolean }) {
+    if (keysPressed.a || keysPressed.ArrowLeft) return [this.x - 1, this.y];
+    if (keysPressed.d || keysPressed.ArrowRight) return [this.x + 1, this.y];
+    if (keysPressed.w || keysPressed.ArrowUp) return [this.x, this.y - 1];
+    if (keysPressed.s || keysPressed.ArrowDown) return [this.x, this.y + 1];
+
+    return [this.x, this.y];
+  }
 
   draw(ctx: CanvasRenderingContext2D): void {
     const { ltx, lty, size } = this.mapInfo.getRect(
