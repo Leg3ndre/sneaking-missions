@@ -34,13 +34,11 @@ class Enemy {
   }
 
   draw(ctx: CanvasRenderingContext2D): void {
-    const canvasWidth = ctx.canvas.clientWidth;
-    const canvasHeight = ctx.canvas.clientHeight;
     const { ltx, lty, size } = this.mapInfo.getRect(
       this.x,
       this.y,
-      canvasWidth,
-      canvasHeight,
+      ctx.canvas.clientWidth,
+      ctx.canvas.clientHeight,
     );
     const scale = 0.6;
     const padding = ((1.0 - scale) * size) / 2.0;

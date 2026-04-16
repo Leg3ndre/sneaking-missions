@@ -25,6 +25,10 @@ class Map1 extends MapBase {
   generateEnemies(): Enemy[] {
     return [new Enemy(8, 6, this)];
   }
+
+  getPlayerInitialState() {
+    return { x: 1, y: 5 };
+  }
 }
 
 export default Map1;
