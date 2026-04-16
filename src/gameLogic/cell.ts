@@ -42,13 +42,13 @@ class Cell {
 
     if (process.env.NEXT_PUBLIC_DEBUG === "1") {
       return `rgb(
-        ${255 - 255 * this.pheromone},
+        ${200 - 200 * this.pheromone},
         255,
         ${255 - 255 * this.pheromone}
       )`;
     }
 
-    return "white";
+    return "skyblue";
   }
 
   consume(): void {
