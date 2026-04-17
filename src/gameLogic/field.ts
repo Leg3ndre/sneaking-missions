@@ -28,24 +28,24 @@ class Field {
     });
   }
 
-  getPheromones(x: number, y: number) {
+  getPheromones(enemyId: number, x: number, y: number) {
     return this.neighbourhoods().map((dir) => {
       return {
         direction: dir,
-        pheromone: this.getPheromone(x + dir.x, y + dir.y),
+        pheromone: this.getPheromone(enemyId, x + dir.x, y + dir.y),
       };
     });
   }
 
-  private getPheromone(x: number, y: number): number {
+  private getPheromone(enemyId: number, x: number, y: number): number {
     if (x < 0 || x > this.mapInfo.colNum - 1) return -100.0;
     if (y < 0 || y > this.mapInfo.rowNum - 1) return -100.0;
 
-    return this.cellMat[y][x].pheromone;
+    return this.cellMat[y][x].pheromone.get(enemyId) ?? 0.0;
   }
 
-  consumePheromone(x: number, y: number): void {
-    this.cellMat[y][x].consume();
+  consumePheromone(enemyId: number, x: number, y: number): void {
+    this.cellMat[y][x].consume(enemyId);
   }
 
   private neighbourhoods(): { x: number; y: number }[] {

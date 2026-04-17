@@ -3,6 +3,7 @@ import type Field from "@/gameLogic/field";
 import type MapInfo from "@/gameLogic/mapInfo";
 
 class Enemy {
+  id: number = 1;
   private x: number;
   private y: number;
   private speed: number;
@@ -21,9 +22,9 @@ class Enemy {
 
     this.freeze = CONST.FPS / this.speed;
 
-    field.consumePheromone(this.x, this.y);
+    field.consumePheromone(this.id, this.x, this.y);
 
-    const pheromones = field.getPheromones(this.x, this.y);
+    const pheromones = field.getPheromones(this.id, this.x, this.y);
     const maxPheromone = Object.values(pheromones).reduce((max, curr) =>
       curr.pheromone > max.pheromone ? curr : max,
     );

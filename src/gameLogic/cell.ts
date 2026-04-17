@@ -8,19 +8,21 @@ class Cell {
   private x;
   private y;
   private mapInfo;
-  pheromone = -100.0;
+  pheromone;
 
   constructor(type: number, i: number, j: number, mapInfo: MapInfo) {
     this.type = type;
     this.x = j;
     this.y = i;
     this.mapInfo = mapInfo;
-    if (this.type !== 0) this.pheromone = Math.random();
+    this.pheromone = new Map([[1, this.type !== 0 ? Math.random() : -100.0]]);
   }
 
   tick(): void {
-    if (this.type !== 0) this.pheromone += PHEROMONE_INCREMENT;
-    this.pheromone = Math.min(1.0, this.pheromone);
+    this.pheromone.forEach((val, key) => {
+      const newVal = this.type !== 0 ? val + PHEROMONE_INCREMENT : val;
+      this.pheromone.set(key, Math.min(1.0, newVal));
+    });
   }
 
   draw(ctx: CanvasRenderingContext2D): void {
@@ -42,17 +44,17 @@ class Cell {
 
     if (process.env.NEXT_PUBLIC_DEBUG === "1") {
       return `rgb(
-        ${200 - 200 * this.pheromone},
+        ${200 - 200 * (this.pheromone.get(1) ?? 0.0)},
         255,
-        ${255 - 255 * this.pheromone}
+        ${255 - 255 * (this.pheromone.get(1) ?? 0.0)}
       )`;
     }
 
     return "skyblue";
   }
 
-  consume(): void {
-    if (this.type !== 0) this.pheromone = 0.0;
+  consume(enemyId: number): void {
+    if (this.type !== 0) this.pheromone.set(enemyId, 0.0);
   }
 }
 
