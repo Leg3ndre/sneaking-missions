@@ -6,6 +6,7 @@ class Player {
   private y: number;
   private speed: number;
   private freeze: number;
+  private image;
   private mapInfo: MapInfo;
 
   constructor(mapInfo: MapInfo) {
@@ -17,6 +18,8 @@ class Player {
       initialPos.speed,
     ];
     this.freeze = 0;
+    this.image = new Image();
+    this.image.src = "./player.png";
   }
 
   tick(keysPressed: { [key: string]: boolean }): void {
@@ -48,15 +51,17 @@ class Player {
       ctx.canvas.clientWidth,
       ctx.canvas.clientHeight,
     );
-    const scale = 0.6;
-    const padding = ((1.0 - scale) * size) / 2.0;
+    const [imageWidth, imageHeight] = [this.image.width, this.image.height];
+    const scale = size / imageHeight;
+    const xPadding = (size - imageWidth * scale) / 2.0;
 
-    ctx.fillStyle = this.color();
-    ctx.fillRect(ltx + padding, lty + padding, size * scale, size * scale);
-  }
-
-  private color() {
-    return "yellow";
+    ctx.drawImage(
+      this.image,
+      ltx + xPadding,
+      lty,
+      imageWidth * scale,
+      imageHeight * scale,
+    );
   }
 }
 

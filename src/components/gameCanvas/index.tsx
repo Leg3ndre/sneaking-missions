@@ -14,10 +14,10 @@ type Props = {
 
 const GameCanvas = ({ width, height }: Props) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const mapInfo = new Map1();
-  const fieldRef = useRef(new Field(mapInfo));
-  const enemiesRef = useRef(new EnemyList(mapInfo));
-  const playerRef = useRef(new Player(mapInfo));
+  const mapInfoRef = useRef(new Map1());
+  const fieldRef = useRef(new Field(mapInfoRef.current));
+  const enemiesRef = useRef(new EnemyList(mapInfoRef.current));
+  const playerRef = useRef<Player | null>(null);
   console.log("GameCanvas rendered");
 
   const keysPressedRef = useKeyboardEffect();
@@ -35,6 +35,11 @@ const GameCanvas = ({ width, height }: Props) => {
     });
   }, []);
 
+  // imgタグのレンダリングがあるためuseEffectで初期化
+  useEffect(() => {
+    playerRef.current = new Player(mapInfoRef.current);
+  }, []);
+
   const animateCallback = () => {
     const ctx = canvasRef.current?.getContext("2d");
     if (ctx == null) {
@@ -45,11 +50,11 @@ const GameCanvas = ({ width, height }: Props) => {
     ctx.clearRect(0, 0, 640, 480);
     fieldRef.current.draw(ctx);
     enemiesRef.current.draw(ctx);
-    playerRef.current.draw(ctx);
+    playerRef.current?.draw(ctx);
 
     fieldRef.current.tick();
     enemiesRef.current.tick(fieldRef.current);
-    playerRef.current.tick(keysPressedRef.current);
+    playerRef.current?.tick(keysPressedRef.current);
   };
 
   useAnimateEffect(animateCallback);
