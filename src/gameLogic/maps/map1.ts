@@ -23,7 +23,7 @@ class Map1 extends MapBase {
   }
 
   generateEnemies(): Enemy[] {
-    return [new Enemy(8, 6, this)];
+    return [new Enemy(8, 6, 6.0, this)];
   }
 
   getPlayerInitialState() {

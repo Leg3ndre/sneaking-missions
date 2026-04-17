@@ -3,15 +3,15 @@ import type Field from "@/gameLogic/field";
 import type MapInfo from "@/gameLogic/mapInfo";
 
 class Enemy {
-  private x;
-  private y;
-  private freeze;
-  private mapInfo;
+  private x: number;
+  private y: number;
+  private speed: number;
+  private freeze: number;
+  private mapInfo: MapInfo;
 
-  constructor(x: number, y: number, mapInfo: MapInfo) {
-    this.x = x;
-    this.y = y;
-    this.freeze = CONST.ENEMY_MOVE_INTERVAL;
+  constructor(x: number, y: number, speed: number, mapInfo: MapInfo) {
+    [this.x, this.y, this.speed] = [x, y, speed];
+    this.freeze = CONST.FPS / this.speed;
     this.mapInfo = mapInfo;
   }
 
@@ -19,7 +19,7 @@ class Enemy {
     this.freeze -= 1;
     if (this.freeze > 0) return;
 
-    this.freeze = CONST.ENEMY_MOVE_INTERVAL;
+    this.freeze = CONST.FPS / this.speed;
 
     field.consumePheromone(this.x, this.y);
 
