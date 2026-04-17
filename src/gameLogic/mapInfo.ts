@@ -19,6 +19,6 @@ export default interface MapInfo {
   validate: (x: number, y: number) => boolean;
 }
 
-import Map1 from "@/gameLogic/maps/map1";
+import MapDemo from "@/gameLogic/maps/mapDemo";
 
-export { Map1 };
+export { MapDemo };

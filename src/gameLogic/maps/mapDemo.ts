@@ -1,7 +1,7 @@
 import Enemy from "@/gameLogic/enemy";
 import MapBase from "@/gameLogic/maps/base";
 
-class Map1 extends MapBase {
+class MapDemo extends MapBase {
   rowNum = 12;
   colNum = 17;
 
@@ -31,4 +31,4 @@ class Map1 extends MapBase {
   }
 }
 
-export default Map1;
+export default MapDemo;
