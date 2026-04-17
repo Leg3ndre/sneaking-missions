@@ -25,7 +25,7 @@ class MapBase implements MapInfo {
   }
 
   getPlayerInitialState() {
-    return { x: 0, y: 0 };
+    return { x: 0, y: 0, speed: 0.0 };
   }
 
   validate(x: number, y: number): boolean {

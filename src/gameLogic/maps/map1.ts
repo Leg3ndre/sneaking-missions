@@ -27,7 +27,7 @@ class Map1 extends MapBase {
   }
 
   getPlayerInitialState() {
-    return { x: 1, y: 5 };
+    return { x: 1, y: 5, speed: 5.0 };
   }
 }
 

@@ -2,16 +2,20 @@ import * as CONST from "@/constants/game";
 import type MapInfo from "@/gameLogic/mapInfo";
 
 class Player {
-  private x;
-  private y;
-  private freeze;
-  private mapInfo;
+  private x: number;
+  private y: number;
+  private speed: number;
+  private freeze: number;
+  private mapInfo: MapInfo;
 
   constructor(mapInfo: MapInfo) {
     this.mapInfo = mapInfo;
     const initialPos = this.mapInfo.getPlayerInitialState();
-    this.x = initialPos.x;
-    this.y = initialPos.y;
+    [this.x, this.y, this.speed] = [
+      initialPos.x,
+      initialPos.y,
+      initialPos.speed,
+    ];
     this.freeze = 0;
   }
 
@@ -22,7 +26,7 @@ class Player {
     const [nextX, nextY] = this.getNextPosition(keysPressed);
     if (this.mapInfo.validate(nextX, nextY)) {
       if (this.x !== nextX || this.y !== nextY)
-        this.freeze = CONST.PLAYER_MOVE_INTERVAL;
+        this.freeze = CONST.FPS / this.speed;
       this.x = nextX;
       this.y = nextY;
     }

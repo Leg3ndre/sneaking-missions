@@ -15,7 +15,7 @@ export default interface MapInfo {
     size: number;
   };
   generateEnemies: () => Enemy[];
-  getPlayerInitialState: () => { x: number; y: number };
+  getPlayerInitialState: () => { x: number; y: number; speed: number };
   validate: (x: number, y: number) => boolean;
 }
 
