@@ -10,7 +10,14 @@ class Enemy {
   private freeze: number;
   private mapInfo: MapInfo;
 
-  constructor(x: number, y: number, speed: number, mapInfo: MapInfo) {
+  constructor(
+    id: number,
+    x: number,
+    y: number,
+    speed: number,
+    mapInfo: MapInfo,
+  ) {
+    this.id = id;
     [this.x, this.y, this.speed] = [x, y, speed];
     this.freeze = CONST.FPS / this.speed;
     this.mapInfo = mapInfo;

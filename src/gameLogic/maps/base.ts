@@ -1,5 +1,5 @@
-import type Enemy from "@/gameLogic/enemy";
 import type MapInfo from "@/gameLogic/mapInfo";
+import type { EnemyInitialInfo } from "../enemyList";
 
 class MapBase implements MapInfo {
   rowNum = 0;
@@ -20,12 +20,8 @@ class MapBase implements MapInfo {
     };
   }
 
-  generateEnemies(): Enemy[] {
-    return [];
-  }
-
-  getEnemiesInfo() {
-    return { count: 0 };
+  getEnemiesInfo(): { data: EnemyInitialInfo[]; count: number } {
+    return { data: [], count: 0 };
   }
 
   getPlayerInitialState() {

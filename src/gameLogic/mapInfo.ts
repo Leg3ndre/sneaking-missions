@@ -1,4 +1,4 @@
-import type Enemy from "@/gameLogic/enemy";
+import type { EnemyInitialInfo } from "./enemyList";
 
 export default interface MapInfo {
   rowNum: number;
@@ -14,8 +14,7 @@ export default interface MapInfo {
     lty: number;
     size: number;
   };
-  generateEnemies: () => Enemy[];
-  getEnemiesInfo: () => { count: number };
+  getEnemiesInfo: () => { data: EnemyInitialInfo[]; count: number };
   getPlayerInitialState: () => { x: number; y: number; speed: number };
   validate: (x: number, y: number) => boolean;
 }

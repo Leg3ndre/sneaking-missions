@@ -1,9 +1,13 @@
-import Enemy from "@/gameLogic/enemy";
 import MapBase from "@/gameLogic/maps/base";
+import type { EnemyInitialInfo } from "../enemyList";
 
 class MapDemo extends MapBase {
   rowNum = 12;
   colNum = 17;
+  private enemies = [
+    { x: 8, y: 6, speed: 6.0 },
+    { x: 6, y: 3, speed: 6.0 },
+  ];
 
   build(): number[][] {
     return [
@@ -22,12 +26,8 @@ class MapDemo extends MapBase {
     ];
   }
 
-  generateEnemies(): Enemy[] {
-    return [new Enemy(8, 6, 6.0, this)];
-  }
-
-  getEnemiesInfo() {
-    return { count: 1 };
+  getEnemiesInfo(): { data: EnemyInitialInfo[]; count: number } {
+    return { data: this.enemies, count: this.enemies.length };
   }
 
   getPlayerInitialState() {
