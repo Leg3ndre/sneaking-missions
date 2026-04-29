@@ -2,14 +2,14 @@ import * as CONST from "@/constants/game";
 import type MapInfo from "@/gameLogic/mapInfo";
 
 class Player {
-  private x: number;
-  private y: number;
-  private speed: number;
-  private freeze: number;
-  private image;
-  private mapInfo: MapInfo;
+  private x: number = 0;
+  private y: number = 0;
+  private speed: number = 0.0;
+  private freeze: number = 0;
+  private image: HTMLImageElement | undefined;
+  private mapInfo: MapInfo | undefined;
 
-  constructor(mapInfo: MapInfo) {
+  load(mapInfo: MapInfo) {
     this.mapInfo = mapInfo;
     const initialPos = this.mapInfo.getPlayerInitialState();
     [this.x, this.y, this.speed] = [
@@ -23,6 +23,8 @@ class Player {
   }
 
   tick(keysPressed: { [key: string]: boolean }): void {
+    if (!this.mapInfo) return;
+
     this.freeze -= 1;
     if (this.freeze > 0) return;
 
@@ -45,6 +47,8 @@ class Player {
   }
 
   draw(ctx: CanvasRenderingContext2D): void {
+    if (!(this.mapInfo && this.image)) return;
+
     const { ltx, lty, size } = this.mapInfo.getRect(
       this.x,
       this.y,

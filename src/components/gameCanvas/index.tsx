@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import EnemyList from "@/gameLogic/enemyList";
 import Field from "@/gameLogic/field";
-import { MapDemo } from "@/gameLogic/mapInfo";
 import Player from "@/gameLogic/player";
+import StageList from "@/gameLogic/stageList";
 import useAnimateEffect from "@/hooks/animate";
 import useKeyboardEffect from "@/hooks/keyboard";
 import styles from "./index.module.css";
@@ -14,10 +14,10 @@ type Props = {
 
 const GameCanvas = ({ width, height }: Props) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const mapInfoRef = useRef(new MapDemo());
-  const fieldRef = useRef(new Field(mapInfoRef.current));
-  const enemiesRef = useRef(new EnemyList(mapInfoRef.current));
-  const playerRef = useRef<Player | null>(null);
+  const stagesRef = useRef(new StageList());
+  const fieldRef = useRef(new Field());
+  const enemiesRef = useRef(new EnemyList());
+  const playerRef = useRef(new Player());
   console.log("GameCanvas rendered");
 
   const keysPressedRef = useKeyboardEffect();
@@ -35,16 +35,17 @@ const GameCanvas = ({ width, height }: Props) => {
     });
   }, []);
 
-  // imgタグのレンダリングがあるためuseEffectで初期化
-  useEffect(() => {
-    playerRef.current = new Player(mapInfoRef.current);
-  }, []);
-
   const animateCallback = () => {
     const ctx = canvasRef.current?.getContext("2d");
     if (ctx == null) {
       console.log("Cannot find canvas context!!");
       return;
+    }
+
+    if (!stagesRef.current.loaded()) {
+      fieldRef.current.load(stagesRef.current.getMapInfo());
+      enemiesRef.current.load(stagesRef.current.getMapInfo());
+      playerRef.current.load(stagesRef.current.getMapInfo());
     }
 
     ctx.clearRect(0, 0, 640, 480);

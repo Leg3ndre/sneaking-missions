@@ -9,9 +9,9 @@ export type EnemyInitialInfo = {
 };
 
 class EnemyList {
-  private list: Enemy[];
+  private list: Enemy[] = [];
 
-  constructor(mapInfo: MapInfo) {
+  load(mapInfo: MapInfo) {
     const enemiesInfo = mapInfo.getEnemiesInfo();
     this.list = enemiesInfo.data.map(
       (e, i) => new Enemy(i + 1, e.x, e.y, e.speed, mapInfo),

@@ -2,14 +2,14 @@ import Cell from "@/gameLogic/cell";
 import type MapInfo from "@/gameLogic/mapInfo";
 
 class Field {
-  private mapInfo;
-  private cellMat;
+  private mapInfo: MapInfo | undefined;
+  private cellMat: Cell[][] = [[]];
 
-  constructor(mapInfo: MapInfo) {
+  load(mapInfo: MapInfo) {
     this.mapInfo = mapInfo;
     this.cellMat = this.mapInfo
       .build()
-      .map((row, i) => row.map((val, j) => new Cell(val, i, j, this.mapInfo)));
+      .map((row, i) => row.map((val, j) => new Cell(val, i, j, mapInfo)));
   }
 
   tick(): void {
@@ -38,6 +38,8 @@ class Field {
   }
 
   private getPheromone(enemyId: number, x: number, y: number): number {
+    if (!this.mapInfo) return 0.0;
+
     if (x < 0 || x > this.mapInfo.colNum - 1) return -100.0;
     if (y < 0 || y > this.mapInfo.rowNum - 1) return -100.0;
 
