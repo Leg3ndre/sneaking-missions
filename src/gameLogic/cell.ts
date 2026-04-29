@@ -1,8 +1,6 @@
 import * as CONST from "@/constants/game";
 import type MapInfo from "@/gameLogic/mapInfo";
 
-const PHEROMONE_INCREMENT = 0.04 / CONST.FPS;
-
 class Cell {
   private type = 0;
   private x;
@@ -20,7 +18,7 @@ class Cell {
 
   tick(): void {
     this.pheromone.forEach((val, key) => {
-      const newVal = this.type !== 0 ? val + PHEROMONE_INCREMENT : val;
+      const newVal = this.type !== 0 ? val + CONST.PHEROMONE_INCREMENT : val;
       this.pheromone.set(key, Math.min(1.0, newVal));
     });
   }
