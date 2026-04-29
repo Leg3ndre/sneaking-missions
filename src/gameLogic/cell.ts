@@ -42,6 +42,7 @@ class Cell {
     );
 
     ctx.fillStyle = this.color();
+    console.log("color", this.color());
     ctx.fillRect(ltx, lty, size, size);
   }
 
@@ -50,9 +51,9 @@ class Cell {
 
     if (process.env.NEXT_PUBLIC_DEBUG === "1") {
       return `rgb(
-        ${200 - 200 * (this.pheromone.get(1) ?? 0.0)},
-        255,
-        ${255 - 255 * (this.pheromone.get(1) ?? 0.0)}
+        ${55 + 200 * (this.pheromone.get(2) ?? 0.0)},
+        ${55 + 200 * (this.pheromone.get(1) ?? 0.0)},
+        ${55 + 200 * (this.pheromone.get(3) ?? 0.0)}
       )`;
     }
 
