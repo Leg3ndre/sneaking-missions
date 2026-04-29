@@ -24,6 +24,10 @@ class MapBase implements MapInfo {
     return [];
   }
 
+  getEnemiesInfo() {
+    return { count: 0 };
+  }
+
   getPlayerInitialState() {
     return { x: 0, y: 0, speed: 0.0 };
   }

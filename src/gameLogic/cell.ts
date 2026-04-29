@@ -17,7 +17,9 @@ class Cell {
   }
 
   private initializePheromes(): void {
-    [1].forEach((enemyId) => {
+    const enemiesInfo = this.mapInfo.getEnemiesInfo();
+    const enemyIds = Array.from({ length: enemiesInfo.count }, (_, i) => i + 1);
+    enemyIds.forEach((enemyId) => {
       this.pheromone.set(enemyId, this.type !== 0 ? Math.random() : -100.0);
     });
   }

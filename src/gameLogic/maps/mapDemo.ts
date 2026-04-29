@@ -26,6 +26,10 @@ class MapDemo extends MapBase {
     return [new Enemy(8, 6, 6.0, this)];
   }
 
+  getEnemiesInfo() {
+    return { count: 1 };
+  }
+
   getPlayerInitialState() {
     return { x: 1, y: 5, speed: 5.0 };
   }
