@@ -24,6 +24,10 @@ class Enemy {
 
     field.consumePheromone(this.id, this.x, this.y);
 
+    this.move(field);
+  }
+
+  private move(field: Field): void {
     const pheromones = field.getPheromones(this.id, this.x, this.y);
     const maxPheromone = Object.values(pheromones).reduce((max, curr) =>
       curr.pheromone > max.pheromone ? curr : max,
