@@ -6,14 +6,20 @@ class Cell {
   private x;
   private y;
   private mapInfo;
-  pheromone;
+  pheromone = new Map<number, number>();
 
   constructor(type: number, i: number, j: number, mapInfo: MapInfo) {
     this.type = type;
     this.x = j;
     this.y = i;
     this.mapInfo = mapInfo;
-    this.pheromone = new Map([[1, this.type !== 0 ? Math.random() : -100.0]]);
+    this.initializePheromes();
+  }
+
+  private initializePheromes(): void {
+    [1].forEach((enemyId) => {
+      this.pheromone.set(enemyId, this.type !== 0 ? Math.random() : -100.0);
+    });
   }
 
   tick(): void {
